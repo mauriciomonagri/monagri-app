@@ -29,17 +29,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:8px 0 0}label>input,l
 
 
 </style>
-<style>
-#appGate{position:fixed;inset:0;z-index:9999;background:#16281d;display:flex;align-items:center;justify-content:center;padding:24px;padding-top:max(24px,env(safe-area-inset-top))}
-#appGate .ag-card{width:100%;max-width:380px;background:#fbfaf5;color:#1d2a20;border-radius:20px;padding:28px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center}
-#appGate .ag-logo{font:800 26px Outfit,Inter,sans-serif;letter-spacing:.5px;color:#16281d;margin-bottom:6px}
-#appGate h2{font:600 19px Outfit,Inter,sans-serif;margin:6px 0 8px}#appGate p{font-size:14px;color:#55625a;margin:6px 0}
-#appGate input{background:#fff;color:#16281d;width:100%;font:600 20px Inter,sans-serif;text-align:center;letter-spacing:2px;text-transform:uppercase;padding:12px;margin:14px 0 10px;border-radius:12px;border:1.5px solid #c9d1c6}
-#appGate button{justify-content:center;text-align:center;width:100%;padding:13px;font-size:16px;border-radius:12px}#appGate .ag-msg{min-height:20px;color:#b23b1e;font-weight:500}#appGate .ag-foot{font-size:12px;margin-top:14px}
-body.isapp .top{padding-top:max(8px,env(safe-area-inset-top))}body.isapp #selT{max-width:46vw}
-@media(max-width:980px){body.isapp .mapw{height:52vh}body.isapp nav{position:sticky;top:0;z-index:5;background:var(--bg,#fbfaf5)}}
-@media(max-width:600px){body.isapp .top .sub,body.isapp #logoP4,body.isapp .plb i{display:none}body.isapp #hdrInfo{display:none}}
-</style></head>
+</head>
 <body>
 <style>
 header.top{background:var(--top);color:#f1efe2;display:flex;gap:14px;align-items:center;padding:10px 16px;flex-wrap:wrap}
@@ -370,7 +360,7 @@ ad('Sementes',[['Material','Cultura','Área (ha)','Sementes/ha','Sementes por sa
 ad('Outros custos',[['Custo','R$/ha'],...(S.oc||[]).map(o=>[o.nome||'',nz(num(o.rha))])]);
 const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});baixar('MONAGRI_custos_'+slug(C.fz||'todas')+'_'+C.sf.replace('/','-')+'.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
 const ICO={vmapa:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14 M3 12c2-1 4 1 6 0 M15 10c2-1 4 1 6 0',talhoes:'M4 6l6-2 4 2 6-2v14l-6 2-4-2-6 2z M10 4v14 M14 6v14',var:'M12 21V11 M12 11c0-4 3-7 7-7 0 4-3 7-7 7z M12 14c0-3-2-5-6-5 0 3 2 5 6 5z M8 21h8',plano:'M4 6h16v15H4z M4 10h16 M8 3v5 M16 3v5 M8 14h3 M13 14h3 M8 17h3',custos:'M12 3v18 M16.5 7.5c0-1.9-2-3-4.5-3s-4.5 1.1-4.5 3 2 2.6 4.5 3 4.5 1.2 4.5 3.2-2 3.3-4.5 3.3-4.5-1.2-4.5-3.1'};
-const NAVG=APP?[['Fazenda',['vmapa','var']],['Safra',['plano','custos']],['Conta',['app']]]:[['Campo',['talhoes','var','vmapa']],['Planejamento',['plano','custos']],['Aplicativo',['app']]],TABS=[['talhoes','Talhões'],['var','Variedades'],['vmapa','Mapa de variedades'],['plano','Calendário de aplicação'],['custos','Insumos e custos'],['app',APP?'Minha fazenda':'App do cliente']];
+const NAVG=APP?[['Fazenda',['vmapa','var']],['Safra',['plano','custos']],['Conta',['app']]]:[['Campo',['talhoes','var','vmapa']],['Planejamento',['plano','custos']],['Aplicativo',['app']]],TABS=[['talhoes','Talhões'],['var','Variedades'],['vmapa','Mapa de variedades'],['plano','Calendário de aplicação'],['custos','Insumos e custos'],['app',APP?'Minha fazenda':'App do cliente']];if(APP){const SH={vmapa:'Mapa',var:'Variedades',plano:'Calendário',custos:'Custos',app:'Fazenda'};TABS.forEach(x=>{if(SH[x[0]])x[1]=SH[x[0]]})}
 const ACT={go:e=>{S.tab=e.dataset.v;VD=null;save();render()},navMini:()=>{S.navMini=!S.navMini;save();render();setTimeout(draw,380)},sel:e=>{S.sel=e.dataset.v;VD=null;save();render()},
 del:e=>{if(!e.dataset.ok){e.dataset.ok=1;e.textContent='Clique de novo para excluir';return}const t=T();S.own=S.own.filter(x=>x.id!==t.id);delete S.D[t.id];rebuild();save();render()},
 mara:()=>maraLoad(),vmF:e=>{S.vmF=e.dataset.v;S.vmC='';MV.id='';save();render()},vmC:e=>{S.vmC=e.dataset.v;MV.id='';save();render()},fzI:e=>{S.fzI=e.dataset.v;save();render()},ocAdd:()=>{S.oc=S.oc||[];S.oc.push({id:uid(),nome:'',rha:null});save();render()},ocDel:e=>{S.oc=S.oc.filter(o=>o.id!==e.dataset.v);save();render()},cuXls:()=>cuXls(),
@@ -392,7 +382,7 @@ plPdf:async e=>{const t=T();e.disabled=true;try{await plPdf(t)}catch(x){toast(x.
 plXls:()=>plXls(T())};
 function draw(){if(S.tab==='vmapa'){$('#map').style.cursor='pointer';return vmDraw()}const t=T(),mc=$('#map'),ed=S.tab==='var'&&VD;mc.style.cursor=ed?'crosshair':'';mc.style.touchAction=ed?'none':'';VIEW=drawMap(mc,null,{});if(S.tab==='var'&&t&&VIEW)vMap(t)}
 let rBusy=0,rAgain=0;function render(){if(rBusy){rAgain=1;return}rBusy=1;try{renderNow()}finally{rBusy=0}if(rAgain){rAgain=0;render()}}
-function renderNow(){const t=T();$('#nav').innerHTML=navHtml();$('#app').classList.toggle('mini',!!S.navMini);$('#app').classList.toggle('bibw',['plano','custos'].includes(S.tab));
+function renderNow(){const t=T();document.body.dataset.tab=S.tab;$('#nav').innerHTML=navHtml();$('#app').classList.toggle('mini',!!S.navMini);$('#app').classList.toggle('bibw',['plano','custos'].includes(S.tab));
 $('#selT').innerHTML=S.talhoes.length?fzGroups().map(([f,ts])=>`<optgroup label="${esc(f)}">${ts.map(x=>`<option value="${x.id}" ${x.id===S.sel?'selected':''}>${esc(x.nome)}</option>`).join('')}</optgroup>`).join(''):'<option>Sem talhões</option>';$('#hdrInfo').innerHTML=crumbs(t);
 let h;try{h=(P[S.tab]||P.var)(t)}catch(e){h=`<h2>Algo deu errado</h2><p class="mut">${esc(e.message)}</p>`}$('#panel').innerHTML=`<div>${h}</div>`;requestAnimationFrame(draw)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&ACT[b.dataset.a]){if(b.tagName==='A')e.preventDefault();ACT[b.dataset.a](b)}});
@@ -456,5 +446,49 @@ addEventListener('online',()=>appRefresh(true));document.addEventListener('visib
 appInit();
 
 }</script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body>
+<style>#appGate{position:fixed;inset:0;z-index:9999;background:#16281d;display:flex;align-items:center;justify-content:center;padding:24px;padding-top:max(24px,env(safe-area-inset-top))}
+#appGate .ag-card{width:100%;max-width:380px;background:#fbfaf5;color:#1d2a20;border-radius:20px;padding:28px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center}
+#appGate .ag-logo{font:800 26px Outfit,Inter,sans-serif;letter-spacing:.5px;color:#16281d;margin-bottom:6px}
+#appGate h2{font:600 19px Outfit,Inter,sans-serif;margin:6px 0 8px}#appGate p{font-size:14px;color:#55625a;margin:6px 0}
+#appGate input{background:#fff;color:#16281d;width:100%;font:600 20px Inter,sans-serif;text-align:center;letter-spacing:2px;text-transform:uppercase;padding:12px;margin:14px 0 10px;border-radius:12px;border:1.5px solid #c9d1c6}
+#appGate button{justify-content:center;text-align:center;width:100%;padding:13px;font-size:16px;border-radius:12px}#appGate .ag-msg{min-height:20px;color:#b23b1e;font-weight:500}#appGate .ag-foot{font-size:12px;margin-top:14px}
+html,body.isapp{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+@media(max-width:980px){
+body.isapp{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+body.isapp header.top{position:sticky;top:0;z-index:20;flex-wrap:nowrap;gap:10px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
+body.isapp .plb,body.isapp #logoP4,body.isapp #hdrInfo,body.isapp .top .sp,body.isapp #lnkAP{display:none!important}
+body.isapp .brand img{height:26px}
+body.isapp #selT{flex:1;max-width:none;min-width:0;height:40px;font-size:16px;border-radius:12px}
+body.isapp .app{display:block;height:auto;min-height:0}
+body.isapp nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex!important;flex-direction:row;justify-content:space-around;align-items:stretch;gap:2px;padding:5px 4px calc(5px + env(safe-area-inset-bottom));background:var(--card);border:0;border-top:1px solid var(--line);box-shadow:0 -4px 18px #0002;overflow:visible}
+body.isapp nav .nv-g,body.isapp nav .nv-min{display:none!important}
+body.isapp nav button.nv{flex:1 1 0;min-width:0;width:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;height:auto;min-height:54px;padding:5px 2px;margin:0;text-align:center;border-radius:14px;white-space:nowrap;box-shadow:none;color:var(--mut)}
+body.isapp nav button.nv svg{width:25px;height:25px;flex:none}
+body.isapp nav button.nv span{font-size:11.5px;line-height:1.1;font-weight:600}
+body.isapp nav button.nv.on{background:var(--soft);color:var(--ink)}
+body.isapp nav button.nv.on svg{stroke:var(--acc)}
+body.isapp .mapw{height:62svh;min-height:320px}
+body.isapp[data-tab=var] .mapw{height:40svh;min-height:240px}
+body.isapp[data-tab=plano] .mapw,body.isapp[data-tab=custos] .mapw,body.isapp[data-tab=app] .mapw{display:none}
+body.isapp #mzoom{top:10px;right:8px;gap:6px}
+body.isapp #mzoom button{min-width:42px;height:38px;font-size:14px;padding:0 10px;border-radius:12px}
+body.isapp #mzoom button[data-z="10"],body.isapp #satop{display:none}
+body.isapp #mzoom label{font-size:12px;padding:7px 8px;border-radius:12px}
+body.isapp #mnav{top:10px;left:10px;transform:none;max-width:calc(100% - 80px)}
+body.isapp #leg{left:8px;bottom:8px;width:auto;max-width:calc(100% - 70px);max-height:38%;overflow:auto;padding:8px 10px;font-size:11.5px;border-radius:12px}
+body.isapp .panel{border:0;padding:16px 14px 28px;overflow:visible;height:auto}
+body.isapp .panel h2{font-size:22px}
+body.isapp .panel table{font-size:14px}
+body.isapp .panel .chips,body.isapp .panel .chip-row{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+body.isapp nav button.nv::before{display:none!important}
+body.isapp #mzoom{align-items:flex-end}
+body.isapp #mzoom button{min-width:44px;width:auto;height:40px;min-height:0}
+body.isapp #mzoom label{min-height:0;height:36px;padding:0 9px}
+}
+body.isapp .panel [data-a=vAdd],body.isapp .panel [data-a=vDel],body.isapp .panel [data-a^=vDraw],body.isapp .panel [data-a=vSafN],body.isapp .panel #vSafI,body.isapp .panel #fVar,body.isapp .panel label:has(#fVar),
+body.isapp .panel [data-a=ocAdd],body.isapp .panel [data-a=ocDel],body.isapp .panel [data-a=plAdd],body.isapp .panel [data-a=plDel],body.isapp .panel [data-a=plGen],body.isapp .panel [data-a=del],body.isapp .panel [data-a=mara]{display:none!important}
+body.isapp .panel input:not([type=checkbox]),body.isapp .panel select,body.isapp .panel textarea{pointer-events:none;background:transparent;border-color:transparent;color:var(--ink);-webkit-appearance:none;appearance:none;opacity:1}
+body.isapp .panel input[type=checkbox]{pointer-events:none}
+body.isapp[data-tab=var] .panel h2+p,body.isapp[data-tab=plano] .panel h2+p{display:none}
+</style><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body>
 </html>
